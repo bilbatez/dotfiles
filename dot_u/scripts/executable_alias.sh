@@ -20,6 +20,9 @@ _penv() {
   echo $PATH | awk 'BEGIN { RS=":" } { print $0 }'
 }
 alias penv="_penv"
+alias clc="wl-copy"
+alias clp="wl-paste"
+alias m="mise"
 
 #Chezmoi
 alias cmu="cm update"
