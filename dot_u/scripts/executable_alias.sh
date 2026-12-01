@@ -60,6 +60,7 @@ alias gfa="g fetch --all"
 #CD
 alias dow="z ~/Downloads"
 alias prj="z ~/Projects"
+alias hmlb="z ~/Projects/homelab/"
 alias conf="z ~/.config"
 alias uhm="z ~/.u"
 alias uscr="z ~/.u/scripts"
@@ -85,14 +86,6 @@ alias reb="reboot"
 alias xc="xclip -selection clipboard"
 alias xv="xclip -o -selection clipboard"
 
-#VPN
-default_vpn="ESG171"
-alias dvpnon="sudo wg-quick up $default_vpn"
-alias dvpnoff="sudo wg-quick down $default_vpn"
-alias dsvpnon="sudo systemctl start wg-quick@$default_vpn"
-alias dsvpnoff="sudo systemctl stop wg-quick@$default_vpn"
-alias dsvpnsta="sudo systemctl status wg-quick@$default_vpn"
-
 #WIFI
 alias wifilist="nmcli device wifi list"
 wificonup() {
@@ -100,78 +93,4 @@ wificonup() {
 }
 wificonmod() {
   nmcli con modify "$1" connection.interface-name "$2"
-}
-
-declare -A vpn_confs
-vpn_confs=(
-  [sg]="ESG171"
-  [scmm]="ESCCHMM2"
-  [schk]="ESCCHHK2"
-  [thk]="ETHK27T"
-)
-
-_print_vpn_confs() {
-  for key in "${!vpn_confs[@]}"; do
-    echo "$key: ${vpn_confs[$key]}"
-  done
-}
-
-_is_default_vpn_on() {
-  sudo systemctl is-active --quiet wg-quick@$default_vpn
-  return $?
-}
-
-_get_vpn_config() {
-  choice="$1"
-  if [[ -v vpn_confs["$choice"] ]]; then
-    echo "${vpn_confs[$choice]}"
-    return 0
-  else
-    echo "VPN Config Not Found!"
-    return 1
-  fi
-}
-
-vpnon() {
-  choice="$1"
-  config=$(_get_vpn_config "$choice")
-  exit_code=$?
-  if [[ $exit_code != 0 ]]; then
-    echo "$config"
-    return $exit_code
-  fi
-
-  _is_default_vpn_on
-  exit_code=$?
-  if [[ $exit_code == 0 ]]; then
-    echo "Default VPN service is on! Please shut it down."
-    return $exit_code
-  fi
-
-  eval "$(sudo wg-quick up "$config")"
-  exit_code=$?
-  if [[ $exit_code != 0 ]]; then
-    echo "Error on wg-quick down $config!"
-    return $exit_code
-  fi
-  echo "Connected to $config!"
-}
-
-vpnoff() {
-  choice="$1"
-  config=$(_get_vpn_config "$choice")
-  exit_code=$?
-  if [[ $exit_code != 0 ]]; then
-    echo "$config"
-    return $exit_code
-  fi
-
-  eval "$(sudo wg-quick down "$config")"
-  exit_code=$?
-  if [[ $exit_code != 0 ]]; then
-    echo "Error on wg-quick up $config!"
-    return $exit_code
-  fi
-  echo "Disconnected from $config!"
-
 }
