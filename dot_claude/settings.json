@@ -10,7 +10,7 @@
     "frontend-design@anthropic-plugin-directory": true,
     "code-simplifier@anthropic-plugin-directory": true,
     "claude-code-setup@anthropic-plugin-directory": false,
-    "context7@anthropic-plugin-directory": true,
+    "context7@anthropic-plugin-directory": false,
     "engineering@synced": false,
     "cowork-plugin-management@synced": false
   },
@@ -67,7 +67,11 @@
       "Bash(fd * --exec*)",
       "Bash(fd * -X *)",
       "Bash(fd * -x *)",
-      "Bash(rg * --pre*)"
+      "Bash(rg * --pre*)",
+      "mcp__claude-artifacts",
+      "mcp__easel",
+      "mcp__github",
+      "mcp__plugin_context7_context7"
     ]
   }
 }
