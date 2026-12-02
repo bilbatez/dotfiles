@@ -1,0 +1,73 @@
+{
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": true,
+    "code-review-anthropics@anthropic-plugin-directory": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "code-simplifier@anthropic-plugin-directory": true,
+    "claude-code-setup@anthropic-plugin-directory": false,
+    "context7@anthropic-plugin-directory": true,
+    "engineering@synced": false,
+    "cowork-plugin-management@synced": false
+  },
+  "theme": "dark",
+  "effortLevel": "medium",
+  "autoCompactWindow": 150000,
+  "disableClaudeAiConnectors": true,
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "skillOverrides": {
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:canvas-design": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:artifact-emulator": "off",
+    "anthropic-skills:docs": "off"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(actionlint *)",
+      "Bash(ast-grep run *)",
+      "Bash(ccusage *)",
+      "Bash(fd *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(git branch --show-current)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(hadolint *)",
+      "Bash(jq *)",
+      "Bash(rg *)",
+      "Bash(shellcheck *)",
+      "Bash(tokei *)",
+      "Bash(tree *)"
+    ],
+    "deny": [
+      "Bash(ast-grep * --update-all*)",
+      "Bash(ast-grep * -U*)",
+      "Bash(fd * --exec*)",
+      "Bash(fd * -X *)",
+      "Bash(fd * -x *)",
+      "Bash(rg * --pre*)"
+    ]
+  }
+}
