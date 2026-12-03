@@ -16,11 +16,21 @@ fastfetch
 
 eval "$(zoxide init bash)"
 
-# SSH Add Once
+# SSH: load the default key into the agent (interactive shells only).
 DEFAULT_SSH_KEY="$HOME/.ssh/id_ed25519"
-
-if [[ "$OSTYPE" == "linux-gnu" ]] && ! ssh-add -l | grep -q "$(ssh-keygen -lf "$DEFAULT_SSH_KEY" | awk '{print $2}')"; then
-  ssh-add "$DEFAULT_SSH_KEY"
+if [[ $- == *i* && -f "$DEFAULT_SSH_KEY" ]]; then
+  case "$OSTYPE" in
+  darwin*)
+    # Passphrase comes from the macOS Keychain; never prompts.
+    /usr/bin/ssh-add --apple-load-keychain -q 2>/dev/null
+    ;;
+  linux-gnu*)
+    if [[ -n "$SSH_AUTH_SOCK" ]] &&
+      ! ssh-add -l 2>/dev/null | grep -qF -- "$(ssh-keygen -lf "$DEFAULT_SSH_KEY" 2>/dev/null | awk '{print $2}')"; then
+      ssh-add "$DEFAULT_SSH_KEY"
+    fi
+    ;;
+  esac
 fi
 
 # Mise
