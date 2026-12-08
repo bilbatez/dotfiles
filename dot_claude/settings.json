@@ -12,7 +12,16 @@
     "claude-code-setup@anthropic-plugin-directory": false,
     "context7@anthropic-plugin-directory": false,
     "engineering@synced": false,
-    "cowork-plugin-management@synced": false
+    "cowork-plugin-management@synced": false,
+    "caveman@caveman": true
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    }
   },
   "theme": "dark",
   "effortLevel": "medium",

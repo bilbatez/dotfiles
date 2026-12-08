@@ -59,9 +59,18 @@ _cm_sync() {
   fi
 }
 
-# Install Claude Code plugins enabled in settings.json but not yet installed.
+# Add marketplaces declared in settings.json, then install plugins enabled
+# there but not yet installed.
 _cm_sync_claude_plugins() {
-  local installed plugin
+  local known name src installed plugin
+  known=$(claude plugin marketplace list --json | jq -r '.[].name') || return
+  jq -r '.extraKnownMarketplaces // {} | to_entries[]
+      | [.key, (.value.source | .repo // .url // .path)] | @tsv' ~/.claude/settings.json |
+    while IFS=$'\t' read -r name src; do
+      grep -qxF "$name" <<<"$known" && continue
+      echo "cmu: adding Claude marketplace $name ($src)"
+      claude plugin marketplace add "$src" </dev/null || echo "cmu: failed to add marketplace $name" >&2
+    done
   installed=$(claude plugin list --json | jq -r '.[].id') || return
   jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key' ~/.claude/settings.json |
     while read -r plugin; do
